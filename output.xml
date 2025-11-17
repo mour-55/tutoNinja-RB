@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.5 on win32)" generated="2025-11-17T13:57:32.523525" rpa="false" schemaversion="5">
+<suite id="s1" name="US1" source="C:\Users\PC\Desktop\my WorkSpace\formation testing\robotfram-tutoninja\tests\US1.robot">
+<test id="s1-t1" name="Inscription d'un Nouveau Compte" line="17">
+<kw name="Open Browser" owner="setup_teardown" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-11-17T13:57:32.860086" level="INFO">Opening browser 'chrome' to base url 'https://tutorialsninja.com/demo'.</msg>
+<arg>url=${url}</arg>
+<arg>browser=chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-11-17T13:57:32.859896" elapsed="9.155063"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-11-17T13:57:42.015328" elapsed="0.032230"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-11-17T13:57:44.049480" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-11-17T13:57:42.048219" elapsed="2.001500"/>
+</kw>
+<status status="PASS" start="2025-11-17T13:57:32.859161" elapsed="11.190809"/>
+</kw>
+<kw name="Given L'utilisateur est sur la page d'inscription">
+<kw name="Open register page" owner="Register">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-11-17T13:57:44.053733" level="INFO">Clicking element '//span[text()="My Account"]'.</msg>
+<arg>${xpath.bouton_my_account}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-17T13:57:44.053014" elapsed="0.115949"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-11-17T13:57:44.169420" level="INFO">Clicking element '//ul[contains(@class, "dropdown-menu-right" )]//a[text()="Register"]'.</msg>
+<arg>${xpath.bouton_register}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-17T13:57:44.169167" elapsed="1.658918"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-11-17T13:57:47.829490" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-11-17T13:57:45.828458" elapsed="2.001321"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2025-11-17T13:57:47.857171" level="INFO">Current page contains element '//h1[text() ="Register Account"]'.</msg>
+<arg>locator=${xpath.text_register_account}</arg>
+<arg>message=wrong page displayed</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2025-11-17T13:57:47.830263" elapsed="0.026987"/>
+</kw>
+<status status="PASS" start="2025-11-17T13:57:44.051920" elapsed="3.805410"/>
+</kw>
+<status status="PASS" start="2025-11-17T13:57:44.050925" elapsed="3.806446"/>
+</kw>
+<kw name="When il remplit tous les champs du formulaire">
+<kw name="Insert text" owner="Register">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-17T13:57:47.860120" level="INFO">Typing text 'Kenza' into text field '//input[@id="input-firstname"]'.</msg>
+<arg>${xpath.register_firstname}</arg>
+<arg>Kenza</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-17T13:57:47.859653" elapsed="0.148145"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-17T13:57:48.008426" level="INFO">Typing text 'Mour' into text field '//input[@id="input-lastname"]'.</msg>
+<arg>${xpath.register_lastname}</arg>
+<arg>Mour</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-17T13:57:48.008033" elapsed="0.127326"/>
+</kw>
+<kw name="Generate Random String" owner="String">
+<msg time="2025-11-17T13:57:48.136501" level="INFO">${random_email} = EUeMkaxn</msg>
+<var>${random_email}</var>
+<arg>8</arg>
+<arg>[LETTERS] [LOWER]</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2025-11-17T13:57:48.135814" elapsed="0.000775"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-17T13:57:48.137693" level="INFO">Typing text 'EUeMkaxn@gmail.com' into text field '//input[@id="input-email"]'.</msg>
+<arg>${xpath.register_email}</arg>
+<arg>${random_email}@gmail.com</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-17T13:57:48.136983" elapsed="0.141853"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-17T13:57:48.279670" level="INFO">Typing text '0612345678' into text field '//input[@id="input-telephone"]'.</msg>
+<arg>${xpath.register_telephone}</arg>
+<arg>0612345678</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-17T13:57:48.279353" elapsed="0.144171"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-17T13:57:48.424373" level="INFO">Typing text 'Password123' into text field '//input[@id="input-password"]'.</msg>
+<arg>${xpath.register_password}</arg>
+<arg>Password123</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-17T13:57:48.423859" elapsed="0.121108"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-11-17T13:57:48.546010" level="INFO">Typing text 'Password123' into text field '//input[@id="input-confirm"]'.</msg>
+<arg>${xpath.register_confirm_password}</arg>
+<arg>Password123</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-17T13:57:48.545426" elapsed="0.095516"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-11-17T13:57:48.641529" level="INFO">Clicking element '//input[@name="agree"]'.</msg>
+<arg>${xpath.register_privacy_policy}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-17T13:57:48.641204" elapsed="0.079591"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-11-17T13:57:51.722426" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-11-17T13:57:48.721053" elapsed="3.001636"/>
+</kw>
+<status status="PASS" start="2025-11-17T13:57:47.859051" elapsed="3.863881"/>
+</kw>
+<status status="PASS" start="2025-11-17T13:57:47.858108" elapsed="3.864989"/>
+</kw>
+<kw name="And il clique sur le bouton &quot;&quot;continuer&quot;&quot;">
+<kw name="Submit registration" owner="Register">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-11-17T13:57:51.726069" level="INFO">Clicking element '//input[@type="submit"]'.</msg>
+<arg>${xpath.register_continue_button}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-11-17T13:57:51.725641" elapsed="1.328296"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-11-17T13:57:56.055456" level="INFO">Slept 3 seconds.</msg>
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-11-17T13:57:53.054343" elapsed="3.001471"/>
+</kw>
+<status status="PASS" start="2025-11-17T13:57:51.725079" elapsed="4.331188"/>
+</kw>
+<status status="PASS" start="2025-11-17T13:57:51.723960" elapsed="4.332582"/>
+</kw>
+<kw name="Then le compte de l'utilisateur est créé avec succès">
+<kw name="succes registration" owner="Register">
+<kw name="Get Location" owner="SeleniumLibrary">
+<msg time="2025-11-17T13:57:56.065337" level="INFO">${url_success} = https://tutorialsninja.com/demo/index.php?route=account/success</msg>
+<var>${url_success}</var>
+<doc>Returns the current browser window URL.</doc>
+<status status="PASS" start="2025-11-17T13:57:56.060266" elapsed="0.005098"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>container=${url_success}</arg>
+<arg>item=/success</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-11-17T13:57:56.065614" elapsed="0.000144"/>
+</kw>
+<status status="PASS" start="2025-11-17T13:57:56.059692" elapsed="0.006116"/>
+</kw>
+<status status="PASS" start="2025-11-17T13:57:56.058916" elapsed="0.006926"/>
+</kw>
+<kw name="capture screenshot de la page" owner="setup_teardown" type="TEARDOWN">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-11-17T13:57:56.177226" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="register.png"&gt;&lt;img src="register.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>filename=register.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-11-17T13:57:56.067124" elapsed="0.110368"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-11-17T13:57:58.179034" level="INFO">Slept 2 seconds.</msg>
+<arg>2s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-11-17T13:57:56.178015" elapsed="2.001117"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-11-17T13:57:58.179272" elapsed="2.159440"/>
+</kw>
+<status status="PASS" start="2025-11-17T13:57:56.066471" elapsed="4.272637"/>
+</kw>
+<doc>Ce cas de test verifie l'inscription d'un nouveau utilisateur</doc>
+<tag>RBF001</tag>
+<status status="PASS" start="2025-11-17T13:57:32.858540" elapsed="27.480843"/>
+</test>
+<status status="PASS" start="2025-11-17T13:57:32.525221" elapsed="27.814769"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">RBF001</stat>
+</tag>
+<suite>
+<stat name="US1" id="s1" pass="1" fail="0" skip="0">US1</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-11-17T13:57:32.857045" level="WARN">Error in file 'C:\Users\PC\Desktop\my WorkSpace\formation testing\robotfram-tutoninja\pages\cart.robot' on line 46: The '[Return]' setting is deprecated. Use the 'RETURN' statement instead.</msg>
+</errors>
+</robot>
